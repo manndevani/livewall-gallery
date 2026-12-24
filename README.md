@@ -20,6 +20,10 @@ Each wallpaper has a post under [Discussions](../../discussions/categories/wallp
 
 Anyone with a free GitHub account can share a wallpaper: a shader you wrote, or a video, GIF or picture you made. See [SHARING.md](SHARING.md) for the steps and the rules.
 
+## Asking for a wallpaper
+
+Found one you love somewhere else? [Request it](https://github.com/manndevani/livewall-gallery/issues/new?template=request.yml) with its link, from the Steam Workshop or any other site. You get an answer there within a few minutes: a link to it if it is already here, or what is needed to add it. We can add it when its maker allows sharing.
+
 ## How the gallery stays safe
 
 Every wallpaper is checked by a computer and then by a person before anyone can download it:
@@ -42,6 +46,7 @@ Fan art (tagged `fan-art`) is made by the people who shared it; the characters a
 - `tools/check.ps1` runs the checks on your own PC: `powershell tools\check.ps1 -Livewall <path to livewall.exe>`.
 - `.github/workflows/gallery.yml` runs them on every pull request. On `main`, and every 6 hours, it builds the gallery site (`index.json`, the files and previews, and the web page from `web/`), counts likes with `tools/likes.ps1`, and publishes it with GitHub Pages.
 - Likes need **Discussions** turned on and a category named **Wallpapers** (Settings → General → Features → Discussions; then add the category). `likes.ps1` makes one post per wallpaper, as `github-actions`, and only counts posts made that way. Without the category the site is published without likes.
+- **Requests:** `.github/workflows/requests.yml` answers each one. To add an approved one: `node tools/requests.mjs add <number> --livewall <path to livewall.exe>`. It gets the file, runs the checks, shows you the picture and commits it after your yes. For a wallpaper someone else made, add `--file`, `--author` and `--license` once its maker has agreed. `node --test tools/requests.test.mjs` tests it.
 - **Signing** (on your own Windows PC, never in GitHub Actions). Once: `powershell tools\sign.ps1 -NewKey` makes the key in Windows' key store (Windows asks you to set a password) and prints the public key for livewall's `src/gallery.c`. After a new or changed wallpaper is published: `powershell tools\sign.ps1` shows it, saves its files for you to look at, asks whether to sign, and writes `signed.txt`; commit and push that. `-Remove <id>` takes one off. Until it is signed, livewall doesn't show a new wallpaper. A publish keeps the files already published while a wallpaper's source file is unchanged, so their fingerprints stay signed.
 - GitHub pauses scheduled runs after 60 days without any change to the repository; a push or a manual run starts them again.
 - Pull requests from other people may only change files under `wallpapers/`, and never run the publish job.

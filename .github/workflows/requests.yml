@@ -1,0 +1,25 @@
+# Answers wallpaper requests (.github/ISSUE_TEMPLATE/request.yml): already in
+# the gallery, already asked for, or what is needed next. When a request is
+# closed because its wallpaper was added, it says where the wallpaper is.
+#
+# It can only write to issues. It never downloads what a request holds and
+# never adds a wallpaper: the maintainer does, with tools/requests.mjs.
+name: requests
+
+on:
+  issues:
+    types: [opened, closed]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  answer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node tools/requests.mjs answer
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

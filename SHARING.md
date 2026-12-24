@@ -1,6 +1,10 @@
 # Sharing a wallpaper
 
-## Steps
+## The easy way
+
+Made a picture, GIF or video (up to GitHub's limit for a file in a post, often 10 MB)? Fill in the [request form](https://github.com/manndevani/livewall-gallery/issues/new?template=request.yml), choose *Yes, all of it is my own work*, and drop the file into it. The rest is done for you.
+
+## With a pull request (shaders, and larger files)
 
 1. Make a free GitHub account if you don't have one.
 2. Click **Fork** at the top of this page to get your own copy of the gallery.
@@ -29,6 +33,7 @@
 | `author` | Your GitHub name. |
 | `description` | Up to 200 characters. |
 | `tags` | Up to 5, each lowercase, up to 20 characters. |
+| `source` | Optional: a link to the wallpaper elsewhere, such as its Steam Workshop page. People who ask for that link are told it is here. |
 | `license` | `MIT`, `CC0-1.0` or `CC-BY-4.0`. Everyone may use and share your wallpaper under it (for fan art: your own work in it; see the rules). |
 
 ## Rules

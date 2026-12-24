@@ -1,0 +1,50 @@
+name: Request or share a wallpaper
+description: Paste a link to a wallpaper you'd love to have in livewall, or share one you made.
+title: "Wallpaper: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You'll get an answer here within a few minutes. If the wallpaper is already in the gallery, the answer has its link.
+
+        The gallery can only hold wallpapers their makers allow to be shared. So for someone else's wallpaper, we first need the maker's yes.
+  - type: input
+    id: link
+    attributes:
+      label: Link to the wallpaper
+      description: From the Steam Workshop or any other site. Leave it empty if you made it and it isn't online.
+      placeholder: https://steamcommunity.com/sharedfiles/filedetails/?id=...
+  - type: input
+    id: name
+    attributes:
+      label: Its name
+      placeholder: Rainy Window
+    validations:
+      required: true
+  - type: dropdown
+    id: yours
+    attributes:
+      label: Did you make it?
+      options:
+        - "No, someone else did"
+        - "Yes, all of it is my own work, and livewall may share it"
+    validations:
+      required: true
+  - type: textarea
+    id: file
+    attributes:
+      label: Only if you made it - the file
+      description: Drop the picture, GIF or video (mp4) into this box. For a shader, use [the other way to share](https://github.com/manndevani/livewall-gallery/blob/main/SHARING.md).
+  - type: dropdown
+    id: license
+    attributes:
+      label: Only if you made it - how others may use it
+      options:
+        - "CC-BY-4.0: anyone may use and share it, and must name me"
+        - "CC0-1.0: anyone may do anything with it"
+        - "MIT: anyone may use and share it, and must keep my name with it"
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else? (optional)
+      description: For example, where its maker says it may be shared.

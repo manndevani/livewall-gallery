@@ -98,7 +98,7 @@ function Test-Folder([string]$id, [string]$dir) {
     } else {
         try {
             $info = Get-Content -LiteralPath $infoPath -Raw -Encoding UTF8 | ConvertFrom-Json
-            $known = @('name', 'author', 'description', 'tags', 'license')
+            $known = @('name', 'author', 'description', 'tags', 'license', 'source')
             foreach ($p in $info.PSObject.Properties.Name) {
                 if ($known -notcontains $p) { $bad.Add("info.json has an unknown field: $p.") }
             }
@@ -115,6 +115,9 @@ function Test-Folder([string]$id, [string]$dir) {
             if ($tags.Count -gt 5) { $bad.Add("At most 5 tags.") }
             foreach ($t in $tags) {
                 if (-not ($t -is [string]) -or $t -cnotmatch '^[a-z0-9-]{1,20}$') { $bad.Add("Tags must be lowercase, up to 20 characters ($t).") }
+            }
+            if ($null -ne $info.source -and (-not ($info.source -is [string]) -or $info.source.Length -gt 300 -or $info.source -notmatch '^https?://\S+$')) {
+                $bad.Add("source must be a link, up to 300 characters.")
             }
             if ($Licenses -notcontains $info.license) { $bad.Add("license must be one of: $($Licenses -join ', ').") }
         } catch {
